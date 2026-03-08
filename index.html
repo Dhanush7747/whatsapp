@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp - Login</title>
+    <meta name="description" content="WhatsApp Clone - Secure, fast messaging with voice and video calls">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="auth-bg">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+        <div class="bg-pattern"></div>
+    </div>
+
+    <div class="auth-container">
+        <!-- Left Hero Section -->
+        <div class="auth-hero">
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <svg viewBox="0 0 48 48" fill="none" class="logo-icon">
+                        <circle cx="24" cy="24" r="24" fill="url(#logoGrad)"/>
+                        <path d="M35 24c0-6.075-4.925-11-11-11s-11 4.925-11 11c0 2.05.563 3.97 1.541 5.613L13 36l6.613-1.541A10.953 10.953 0 0024 35c6.075 0 11-4.925 11-11z" fill="white"/>
+                        <path d="M28.5 26.5c-.333-.167-1.967-.967-2.267-1.083-.3-.117-.517-.167-.733.167-.217.333-.85 1.083-1.033 1.3-.183.217-.383.233-.717.067-.333-.167-1.417-.517-2.7-1.65-1-.883-1.667-1.983-1.867-2.317-.2-.333-.017-.517.15-.683.15-.15.333-.383.5-.583.167-.2.217-.333.333-.567.117-.233.067-.433-.033-.6-.1-.167-.733-1.783-1.017-2.433-.267-.65-.533-.567-.733-.567h-.633c-.217 0-.567.083-.867.417-.3.333-1.133 1.1-1.133 2.683 0 1.583 1.167 3.117 1.333 3.333.167.217 2.267 3.5 5.533 4.9.767.333 1.367.533 1.833.683.767.25 1.467.217 2.017.133.617-.1 1.967-.8 2.233-1.583.267-.783.267-1.45.183-1.583-.083-.133-.3-.217-.633-.383z" fill="url(#logoGrad)"/>
+                        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00D26A"/><stop offset="1" stop-color="#0CC"/></linearGradient></defs>
+                    </svg>
+                    <h1>WhatsApp</h1>
+                </div>
+                <h2 class="hero-title">Connect with your world, <span class="gradient-text">securely</span></h2>
+                <p class="hero-subtitle">Send messages, share moments, and stay connected with end-to-end encryption.</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <span>End-to-End Encrypted</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📹</div>
+                        <span>HD Video Calls</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👥</div>
+                        <span>Group Chats</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <span>Multi-device</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Auth Panel -->
+        <div class="auth-panel">
+            <div class="auth-card">
+                <!-- Login Method Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="phone" id="tab-phone">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        Phone
+                    </button>
+                    <button class="auth-tab" data-tab="email" id="tab-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Email
+                    </button>
+                </div>
+
+                <!-- Phone Login Form -->
+                <form class="auth-form active" id="phone-form">
+                    <h3>Welcome back</h3>
+                    <p class="form-subtitle">Enter your phone number to get started</p>
+                    
+                    <div class="input-group">
+                        <label for="phone-country">Country</label>
+                        <select id="phone-country" class="form-select">
+                            <option value="+91">🇮🇳 India (+91)</option>
+                            <option value="+1">🇺🇸 United States (+1)</option>
+                            <option value="+44">🇬🇧 United Kingdom (+44)</option>
+                            <option value="+61">🇦🇺 Australia (+61)</option>
+                            <option value="+81">🇯🇵 Japan (+81)</option>
+                            <option value="+49">🇩🇪 Germany (+49)</option>
+                            <option value="+86">🇨🇳 China (+86)</option>
+                            <option value="+55">🇧🇷 Brazil (+55)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone-number">Phone Number</label>
+                        <div class="phone-input-wrapper">
+                            <span class="country-code" id="country-code-display">+91</span>
+                            <input type="tel" id="phone-number" placeholder="Enter your phone number" maxlength="10" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-send-otp">
+                        <span>Send OTP</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </form>
+
+                <!-- Email Login Form -->
+                <form class="auth-form" id="email-form">
+                    <h3>Welcome back</h3>
+                    <p class="form-subtitle">Sign in with your email address</p>
+                    
+                    <div class="input-group">
+                        <label for="email-input">Email Address</label>
+                        <input type="email" id="email-input" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password-input">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password-input" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="toggle-password">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-email-login">
+                        <span>Sign In</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </form>
+
+                <!-- OTP Verification -->
+                <div class="auth-form" id="otp-form">
+                    <button class="back-btn" id="btn-back-otp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        Back
+                    </button>
+                    <h3>Verify OTP</h3>
+                    <p class="form-subtitle">We sent a 6-digit code to <span id="otp-phone-display"></span></p>
+                    
+                    <div class="otp-inputs" id="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="0" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="1" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="2" inputmode="numeric">
+                        <span class="otp-dash">—</span>
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="3" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="4" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-digit" data-idx="5" inputmode="numeric">
+                    </div>
+
+                    <button class="btn-primary" id="btn-verify-otp">
+                        <span>Verify & Continue</span>
+                    </button>
+
+                    <div class="otp-resend">
+                        Didn't receive the code? <button class="link-btn" id="btn-resend-otp">Resend OTP</button>
+                        <span class="otp-timer" id="otp-timer"></span>
+                    </div>
+                </div>
+
+                <!-- Profile Setup -->
+                <div class="auth-form" id="profile-form">
+                    <h3>Set up your profile</h3>
+                    <p class="form-subtitle">Add your details to get started</p>
+                    
+                    <div class="profile-avatar-upload">
+                        <div class="avatar-preview" id="avatar-preview">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <label for="avatar-upload" class="avatar-upload-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </label>
+                        <input type="file" id="avatar-upload" accept="image/*" hidden>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profile-name">Your Name</label>
+                        <input type="text" id="profile-name" placeholder="Enter your name" required maxlength="25">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profile-bio">Bio <span class="optional">(optional)</span></label>
+                        <textarea id="profile-bio" placeholder="Hey there! I am using WhatsApp" maxlength="140" rows="2"></textarea>
+                    </div>
+
+                    <button class="btn-primary" id="btn-save-profile">
+                        <span>Start Messaging</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- 2FA Setup -->
+                <div class="twofa-notice" id="twofa-notice" style="display:none;">
+                    <div class="twofa-icon">🔐</div>
+                    <p>Two-factor authentication is enabled for extra security</p>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Protected by <strong>end-to-end encryption</strong></p>
+                    <div class="encryption-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        <span>256-bit AES Encryption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

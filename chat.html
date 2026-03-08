@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp</title>
+    <meta name="description" content="WhatsApp Clone - Chat Interface">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container" id="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header -->
+            <header class="sidebar-header">
+                <div class="sidebar-header-left">
+                    <div class="avatar avatar-sm user-avatar" id="user-avatar-sidebar">
+                        <span id="user-initial-sidebar">U</span>
+                    </div>
+                    <span class="sidebar-username" id="sidebar-username">User</span>
+                </div>
+                <div class="sidebar-header-actions">
+                    <button class="btn-icon tooltip" data-tooltip="Status" id="btn-status-tab">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </button>
+                    <button class="btn-icon tooltip" data-tooltip="New Chat" id="btn-new-chat">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    </button>
+                    <button class="btn-icon tooltip" data-tooltip="New Group" id="btn-new-group">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </button>
+                    <div class="dropdown-wrapper">
+                        <button class="btn-icon tooltip" data-tooltip="Menu" id="btn-sidebar-menu">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                        </button>
+                        <div class="dropdown-menu" id="sidebar-dropdown">
+                            <button class="dropdown-item" id="menu-profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+                            <button class="dropdown-item" id="menu-starred"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Starred Messages</button>
+                            <button class="dropdown-item" id="menu-settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</button>
+                            <button class="dropdown-item" id="menu-darkmode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg><span id="darkmode-label">Dark Mode</span></button>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="menu-admin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Admin Panel</button>
+                            <button class="dropdown-item danger" id="menu-logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="sidebar-search">
+                <div class="search-input-wrapper">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search or start new chat" id="chat-search" class="search-input">
+                </div>
+                <button class="btn-icon filter-btn" id="btn-filter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                </button>
+            </div>
+
+            <!-- Chat List Tab Bar -->
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="chats" id="tab-chats">All</button>
+                <button class="sidebar-tab" data-tab="unread" id="tab-unread">Unread</button>
+                <button class="sidebar-tab" data-tab="groups" id="tab-groups">Groups</button>
+                <button class="sidebar-tab" data-tab="calls" id="tab-calls">Calls</button>
+            </div>
+
+            <!-- Chat List -->
+            <div class="chat-list" id="chat-list">
+                <!-- Chat items will be rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main" id="chat-main">
+            <!-- Default/Empty State -->
+            <div class="chat-empty" id="chat-empty">
+                <div class="empty-content">
+                    <div class="empty-illustration">
+                        <svg viewBox="0 0 303 172" width="250">
+                            <path fill="var(--wa-green)" opacity="0.08" d="M229.565 160.229c32.647-16.166 55.455-50.662 55.455-90.228C285.02 31.67 253.35 0 215.02 0c-29.855 0-55.55 18.816-65.395 45.259C139.78 18.816 114.085 0 84.23 0 45.9 0 14.23 31.67 14.23 70.001c0 39.567 22.808 74.063 55.455 90.228L152.5 172l77.065-11.771z"/>
+                            <path fill="var(--wa-green)" opacity="0.15" d="M151.5 130c-49.706 0-90-26.863-90-60s40.294-60 90-60 90 26.863 90 60-40.294 60-90 60z"/>
+                            <circle cx="120" cy="70" r="4" fill="var(--wa-green)" opacity="0.6"/>
+                            <circle cx="152" cy="70" r="4" fill="var(--wa-green)" opacity="0.6"/>
+                            <circle cx="184" cy="70" r="4" fill="var(--wa-green)" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <h2>WhatsApp Web</h2>
+                    <p>Send and receive messages without keeping your phone online.</p>
+                    <p class="encryption-note">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        End-to-end encrypted
+                    </p>
+                </div>
+            </div>
+
+            <!-- Active Chat View (hidden initially) -->
+            <div class="chat-view hidden" id="chat-view">
+                <!-- Chat Header -->
+                <header class="chat-header" id="chat-header">
+                    <button class="btn-icon back-to-list" id="btn-back-to-list">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <div class="chat-header-info" id="chat-header-info">
+                        <div class="avatar avatar-sm" id="chat-header-avatar"><span>U</span></div>
+                        <div class="chat-header-text">
+                            <h3 id="chat-header-name">Contact</h3>
+                            <span class="chat-header-status" id="chat-header-status">online</span>
+                        </div>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button class="btn-icon tooltip" data-tooltip="Voice Call" id="btn-voice-call">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        </button>
+                        <button class="btn-icon tooltip" data-tooltip="Video Call" id="btn-video-call">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        </button>
+                        <button class="btn-icon tooltip" data-tooltip="Search" id="btn-chat-search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                        <div class="dropdown-wrapper">
+                            <button class="btn-icon" id="btn-chat-menu">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                            </button>
+                            <div class="dropdown-menu" id="chat-dropdown">
+                                <button class="dropdown-item" id="menu-contact-info">Contact Info</button>
+                                <button class="dropdown-item" id="menu-select-msgs">Select Messages</button>
+                                <button class="dropdown-item" id="menu-mute">Mute Notifications</button>
+                                <button class="dropdown-item" id="menu-clear-chat">Clear Chat</button>
+                                <button class="dropdown-item danger" id="menu-delete-chat">Delete Chat</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messages-container">
+                    <div class="messages-list" id="messages-list">
+                        <!-- Messages rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="typing-text" id="typing-text">typing...</span>
+                </div>
+
+                <!-- Message Composer -->
+                <div class="message-composer" id="message-composer">
+                    <div class="composer-attachments" id="composer-attachments" style="display:none;">
+                        <button class="attach-option" data-type="image" title="Photos & Videos">
+                            <div class="attach-icon" style="background:#7F66FF;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </div>
+                            <span>Photos</span>
+                        </button>
+                        <button class="attach-option" data-type="video" title="Video">
+                            <div class="attach-icon" style="background:#FF6B8A;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                            </div>
+                            <span>Video</span>
+                        </button>
+                        <button class="attach-option" data-type="document" title="Document">
+                            <div class="attach-icon" style="background:#009DE2;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            </div>
+                            <span>Document</span>
+                        </button>
+                        <button class="attach-option" data-type="contact" title="Contact">
+                            <div class="attach-icon" style="background:#02C39A;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                            <span>Contact</span>
+                        </button>
+                    </div>
+                    <div class="composer-bar">
+                        <button class="btn-icon emoji-btn" id="btn-emoji">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </button>
+                        <button class="btn-icon attach-btn" id="btn-attach">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+                        </button>
+                        <div class="composer-input-wrapper">
+                            <div class="composer-input" contenteditable="true" id="message-input" data-placeholder="Type a message" role="textbox"></div>
+                        </div>
+                        <button class="btn-icon voice-btn" id="btn-voice" title="Voice Message">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="mic-icon"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="send-icon" style="display:none;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel (Contact Info / Profile) -->
+        <aside class="right-panel hidden" id="right-panel">
+            <header class="right-panel-header">
+                <button class="btn-icon" id="btn-close-panel">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <h3 id="right-panel-title">Contact Info</h3>
+            </header>
+            <div class="right-panel-body" id="right-panel-body">
+                <!-- Dynamic content rendered by JS -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Emoji Picker Panel -->
+    <div class="emoji-picker hidden" id="emoji-picker">
+        <div class="emoji-picker-header">
+            <div class="emoji-search-wrapper">
+                <input type="text" placeholder="Search emoji" id="emoji-search" class="emoji-search-input">
+            </div>
+            <div class="emoji-categories" id="emoji-categories">
+                <button class="emoji-cat-btn active" data-category="smileys">😀</button>
+                <button class="emoji-cat-btn" data-category="people">👋</button>
+                <button class="emoji-cat-btn" data-category="nature">🌿</button>
+                <button class="emoji-cat-btn" data-category="food">🍕</button>
+                <button class="emoji-cat-btn" data-category="activities">⚽</button>
+                <button class="emoji-cat-btn" data-category="travel">✈️</button>
+                <button class="emoji-cat-btn" data-category="objects">💡</button>
+                <button class="emoji-cat-btn" data-category="symbols">❤️</button>
+            </div>
+        </div>
+        <div class="emoji-grid" id="emoji-grid">
+            <!-- Emojis rendered by JS -->
+        </div>
+    </div>
+
+    <!-- Voice Recording Overlay -->
+    <div class="voice-recording hidden" id="voice-recording">
+        <div class="voice-recording-bar">
+            <button class="btn-icon voice-cancel" id="btn-voice-cancel">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="voice-waveform" id="voice-waveform">
+                <div class="voice-timer" id="voice-timer">0:00</div>
+                <div class="waveform-bars" id="waveform-bars"></div>
+            </div>
+            <button class="btn-icon voice-send" id="btn-voice-send">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Call Overlay -->
+    <div class="call-overlay hidden" id="call-overlay">
+        <div class="call-container">
+            <div class="call-bg"></div>
+            <div class="call-content">
+                <div class="call-avatar" id="call-avatar">
+                    <div class="avatar avatar-2xl"><span id="call-avatar-initial">U</span></div>
+                    <div class="call-pulse-ring"></div>
+                </div>
+                <h2 class="call-name" id="call-name">Contact Name</h2>
+                <p class="call-status" id="call-status">Calling...</p>
+                <div class="call-timer hidden" id="call-timer">00:00</div>
+                <div class="call-video-container hidden" id="call-video-container">
+                    <div class="call-remote-video" id="call-remote-video"></div>
+                    <div class="call-local-video" id="call-local-video"></div>
+                </div>
+                <div class="call-actions">
+                    <button class="call-action-btn" id="btn-call-mute" title="Mute">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg>
+                        <span>Mute</span>
+                    </button>
+                    <button class="call-action-btn" id="btn-call-speaker" title="Speaker">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+                        <span>Speaker</span>
+                    </button>
+                    <button class="call-action-btn" id="btn-call-video-toggle" title="Video">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        <span>Video</span>
+                    </button>
+                    <button class="call-action-btn call-end-btn" id="btn-call-end" title="End Call">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        <span>End</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Viewer Overlay -->
+    <div class="status-viewer hidden" id="status-viewer">
+        <div class="status-viewer-header">
+            <div class="status-viewer-info">
+                <button class="btn-icon" id="btn-close-status">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <div class="avatar avatar-sm" id="status-viewer-avatar"><span>U</span></div>
+                <div>
+                    <h4 id="status-viewer-name">User</h4>
+                    <span id="status-viewer-time">Today, 10:30 AM</span>
+                </div>
+            </div>
+            <div class="status-progress" id="status-progress"></div>
+        </div>
+        <div class="status-viewer-content" id="status-viewer-content">
+            <!-- Status content rendered by JS -->
+        </div>
+        <div class="status-viewer-footer">
+            <input type="text" placeholder="Reply to status..." class="status-reply-input" id="status-reply-input">
+            <button class="btn-icon" id="btn-status-reply-send">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- New Chat / Group Modal -->
+    <div class="modal-overlay hidden" id="modal-new-chat">
+        <div class="modal" style="max-width:420px;">
+            <div class="modal-header">
+                <h3 id="modal-chat-title">New Chat</h3>
+                <button class="btn-icon" id="btn-close-new-chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-chat-body">
+                <div class="input-group" style="margin-bottom:16px;">
+                    <input type="text" placeholder="Search contacts..." id="new-chat-search" style="width:100%;">
+                </div>
+                <div class="contact-list" id="new-chat-contact-list">
+                    <!-- Contacts rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Create Modal -->
+    <div class="modal-overlay hidden" id="modal-new-group">
+        <div class="modal" style="max-width:460px;">
+            <div class="modal-header">
+                <h3>New Group</h3>
+                <button class="btn-icon" id="btn-close-new-group">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Group Name</label>
+                    <input type="text" id="group-name-input" placeholder="Enter group name" maxlength="25">
+                </div>
+                <div class="input-group">
+                    <label>Add Participants</label>
+                    <input type="text" id="group-search-input" placeholder="Search contacts...">
+                </div>
+                <div class="selected-participants" id="selected-participants"></div>
+                <div class="contact-list" id="group-contact-list">
+                    <!-- Contacts rendered by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="btn-create-group" style="width:auto;padding:10px 32px;">
+                    <span>Create Group</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Create Modal -->
+    <div class="modal-overlay hidden" id="modal-status-create">
+        <div class="modal" style="max-width:420px;">
+            <div class="modal-header">
+                <h3>Create Status</h3>
+                <button class="btn-icon" id="btn-close-status-create">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="status-type-tabs">
+                    <button class="status-type-tab active" data-type="text">Text</button>
+                    <button class="status-type-tab" data-type="image">Image</button>
+                </div>
+                <div class="status-text-creator" id="status-text-creator">
+                    <div class="status-preview-card" id="status-preview" style="background: linear-gradient(135deg, #00D26A, #0CC);">
+                        <textarea id="status-text-input" placeholder="Type a status..." maxlength="200"></textarea>
+                    </div>
+                    <div class="status-bg-options" id="status-bg-options">
+                        <button class="status-bg-btn active" style="background: linear-gradient(135deg, #00D26A, #0CC);" data-bg="linear-gradient(135deg, #00D26A, #0CC)"></button>
+                        <button class="status-bg-btn" style="background: linear-gradient(135deg, #667eea, #764ba2);" data-bg="linear-gradient(135deg, #667eea, #764ba2)"></button>
+                        <button class="status-bg-btn" style="background: linear-gradient(135deg, #f093fb, #f5576c);" data-bg="linear-gradient(135deg, #f093fb, #f5576c)"></button>
+                        <button class="status-bg-btn" style="background: linear-gradient(135deg, #4facfe, #00f2fe);" data-bg="linear-gradient(135deg, #4facfe, #00f2fe)"></button>
+                        <button class="status-bg-btn" style="background: linear-gradient(135deg, #43e97b, #38f9d7);" data-bg="linear-gradient(135deg, #43e97b, #38f9d7)"></button>
+                        <button class="status-bg-btn" style="background: linear-gradient(135deg, #fa709a, #fee140);" data-bg="linear-gradient(135deg, #fa709a, #fee140)"></button>
+                    </div>
+                </div>
+                <div class="status-image-creator hidden" id="status-image-creator">
+                    <div class="status-image-drop" id="status-image-drop">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <p>Click or drag an image here</p>
+                        <input type="file" accept="image/*" id="status-image-input" hidden>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="btn-post-status" style="width:auto;padding:10px 32px;">
+                    <span>Post Status</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel (overlay on sidebar) -->
+    <div class="settings-panel hidden" id="settings-panel">
+        <header class="settings-header">
+            <button class="btn-icon" id="btn-close-settings">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h3>Settings</h3>
+        </header>
+        <div class="settings-body">
+            <div class="settings-profile" id="settings-profile">
+                <div class="avatar avatar-xl" id="settings-avatar"><span>U</span></div>
+                <h3 id="settings-name">User</h3>
+                <p id="settings-bio">Hey there!</p>
+            </div>
+            <div class="settings-section">
+                <h4>Account</h4>
+                <div class="settings-item" id="setting-privacy">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    <div>
+                        <span>Privacy</span>
+                        <small>Last seen, profile photo, about</small>
+                    </div>
+                </div>
+                <div class="settings-item" id="setting-security">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <div>
+                        <span>Security</span>
+                        <small>Two-factor authentication</small>
+                    </div>
+                </div>
+                <div class="settings-item" id="setting-twofa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    <div>
+                        <span>Two-Factor Authentication</span>
+                        <small>Add extra security to your account</small>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="twofa-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Appearance</h4>
+                <div class="settings-item" id="setting-theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    <div>
+                        <span>Theme</span>
+                        <small id="theme-display">Light</small>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item" id="setting-wallpaper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <div>
+                        <span>Chat Wallpaper</span>
+                        <small>Change the chat background</small>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Data</h4>
+                <div class="settings-item" id="setting-backup">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 15 21 19 3 19 3 15"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div>
+                        <span>Chat Backup</span>
+                        <small>Back up your chat history</small>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h4>Notifications</h4>
+                <div class="settings-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                    <div>
+                        <span>Message Notifications</span>
+                        <small>Show notifications for new messages</small>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Panel (overlay on sidebar) -->
+    <div class="settings-panel hidden" id="profile-panel">
+        <header class="settings-header">
+            <button class="btn-icon" id="btn-close-profile">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h3>Profile</h3>
+        </header>
+        <div class="settings-body">
+            <div class="settings-profile">
+                <div class="profile-avatar-upload" style="margin-bottom:16px;">
+                    <div class="avatar avatar-xl" id="profile-panel-avatar"><span>U</span></div>
+                    <label for="profile-avatar-change" class="avatar-upload-btn" style="right:calc(50% - 44px);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </label>
+                    <input type="file" id="profile-avatar-change" accept="image/*" hidden>
+                </div>
+            </div>
+            <div class="profile-field">
+                <label>Your Name</label>
+                <div class="profile-field-edit">
+                    <input type="text" id="profile-edit-name" maxlength="25">
+                    <button class="btn-icon" id="btn-save-name">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--wa-green)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="profile-field">
+                <label>About</label>
+                <div class="profile-field-edit">
+                    <input type="text" id="profile-edit-bio" maxlength="140">
+                    <button class="btn-icon" id="btn-save-bio">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--wa-green)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="profile-field">
+                <label>Phone</label>
+                <p id="profile-phone" style="color:var(--text-secondary);font-size:var(--font-base);padding:8px 0;">+91 1234567890</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
